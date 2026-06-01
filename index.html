@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Тренажёр</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="banner"></div>
+
+  <!-- 🔐 Вход -->
+
+  <div id="login-screen">
+
+    <h1>Тренажёр</h1>
+
+    <button onclick="login()">
+      Войти через Google
+    </button>
+
+    <div id="user"></div>
+
+  </div>
+
+  <!-- 🧠 Тренажёр -->
+
+  <div id="trainer" style="display:none;">
+
+    <h1 id="question">
+      Загрузка...
+    </h1>
+
+    <div id="answers"></div>
+
+    <input
+      id="answer"
+      placeholder="Введите ответ"
+    >
+
+    <button onclick="checkAnswer()">
+      Проверить
+    </button>
+
+  </div>
+
+  <!-- 🔥 Firebase -->
+
+  <script type="module">
+
+    import { initializeApp }
+    from "https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js";
+
+    import {
+      getAuth,
+      signInWithPopup,
+      GoogleAuthProvider
+    }
+    from "https://www.gstatic.com/firebasejs/12.13.0/firebase-auth.js";
+
+    const firebaseConfig = {
+
+  apiKey: "AIzaSyBwvo83WId9BAZ3V1w4tnpOI_Goi0O_ERg",
+  authDomain: "tren-2-access.firebaseapp.com",
+  projectId: "tren-2-access",
+  storageBucket: "tren-2-access.firebasestorage.app",
+  messagingSenderId: "776886404035",
+  appId: "1:776886404035:web:cd0bbd9e309d8f33733376"
+
+    };
+
+    const app = initializeApp(firebaseConfig);
+
+    const auth = getAuth(app);
+
+    const provider =
+      new GoogleAuthProvider();
+
+    // 🔗 мост к engine.js
+
+    window.firebaseAuth = auth;
+
+    window.googleProvider = provider;
+
+    window.signInWithPopup =
+      signInWithPopup;
+
+  </script>
+
+  <!-- 📦 данные -->
+
+  <script src="data.js"></script>
+
+  <script src="users.js"></script>
+  
+  <!-- ⚙ движок -->
+
+  <script src="engine.js"></script>
+
+</body>
+</html>
